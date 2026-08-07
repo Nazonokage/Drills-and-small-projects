@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task List</title>
+</head>
+
+<style>
+    body {
+        backgound-color: #8c7979;
+        font-family: Arial, sans-serif;
+        margin: 20px;
+    }
+    h1 {
+        color: #ffffff;
+    }
+    ul {
+        list-style-type: none;
+        padding: 0;
+    }
+    li {
+        margin-bottom: 10px;
+    }
+</style>
+<body>
+    <h1>My Tasks</h1>
+    
+    <a href="{% url 'add_task' %}">Add New Task</a>
+    
+    <ul>
+        {% for task in tasks %}
+            <li>
+                {{ task.title }} 
+                {% if task.is_done %}✅ DONE{% else %}⏳ PENDING{% endif %}
+                <small>(Created: {{ task.created_at|date:"Y-m-d H:i" }})</small>
+            </li>
+        {% empty %}
+            <li>No tasks yet. Add one!</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
